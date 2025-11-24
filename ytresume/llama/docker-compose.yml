@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  ollama:
+    container_name: ollama
+    image: ollama/ollama:latest
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: always
+    environment:
+      - OLLAMA_MODELS=/root/.ollama/models
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      [
+        "ollama serve & sleep 10 && ollama pull qwen2.5:7b-instruct && ollama pull llama3.1:8b-instruct-q4_0 && wait",
+      ]
+
+volumes:
+  ollama_data:

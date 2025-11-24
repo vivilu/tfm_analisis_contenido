@@ -1,0 +1,12 @@
+streamlit
+git+https://github.com/felipeucelli/pytubefix.git@ca8c67f
+moviepy
+numpy<2
+# librosa
+demucs
+# openunmix
+deepmultilingualpunctuation
+SpeechRecognition 
+pydub
+transformers
+huggingface_hub
